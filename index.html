@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ЮГ ТРАНС — АЗС приложение</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="appRoot">
+
+  <div>
+    <div class="status-bar"><span>9:41</span><span><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></span></div>
+    <div class="header-logo">
+      <img src="logo.jpg" alt="Логотип ЮГ ТРАНС" class="logo-img">
+      <div class="balance-badge" id="balanceTopBtn"><i class="fas fa-wallet"></i> <span id="balanceTopVal">8 500 ₽</span></div>
+    </div>
+  </div>
+
+  <div class="screens-container" id="screensContainer">
+
+    <!-- ========== ВХОД ========== -->
+    <div id="screen-auth" data-page="Вход" class="screen active fill">
+      <div class="auth-screen">
+        <div class="auth-top"><span>9:41</span><span><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></span></div>
+        <div class="auth-mark">
+          <svg viewBox="0 0 100 100"><polygon points="50,10 85,85 50,60 15,85" fill="#A5D72B"/></svg>
+          <h1>ЮГ ТРАНС</h1>
+          <p>Топливо, кофе и сервис для вашего авто — в одном приложении сети АЗС ЮГ ТРАНС</p>
+        </div>
+        <div class="auth-form">
+          <label class="field-label" style="color:rgba(255,255,255,.6)">Ваш номер телефона</label>
+          <input type="tel" placeholder="+7 (___) ___ ____" id="authPhone">
+          <button class="primary-btn" id="authLoginBtn">Войти</button>
+          <div style="text-align:center;margin-top:14px;font-size:14px;opacity:.7;">или <b style="cursor:pointer;color:#A5D72B;" onclick="alert('Регистрация нового пользователя')">Зарегистрироваться</b></div>
+          <div class="auth-legal">Продолжая, я принимаю условия <b>Пользовательского соглашения</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ГЛАВНАЯ ========== -->
+    <div id="screen-main" data-page="Главная-1" class="screen">
+      <div class="fuel-banner" onclick="goTo('fuel', true)">
+        <svg class="fuel-arrow-mark" width="46" height="46" viewBox="0 0 100 100"><polygon points="50,15 82,80 50,58 18,80" fill="rgba(255,255,255,0.35)"/></svg>
+      </div>
+
+      <div class="actions-grid">
+        <div class="action-card" data-action="balance"><div class="action-icon"><i class="fas fa-plus-circle"></i></div><div class="action-title">Пополнить баланс</div><div class="action-desc">Через СБП, быстро</div></div>
+        <div class="action-card" data-action="transfer"><div class="action-icon"><i class="fas fa-exchange-alt"></i></div><div class="action-title">Перевести средства</div><div class="action-desc">Другому пользователю</div></div>
+        <div class="action-card" data-action="fuel-tile"><div class="action-icon"><i class="fas fa-gas-pump"></i></div><div class="action-title">Заправить топливо</div><div class="action-desc">Выбор АЗС и колонки</div></div>
+        <div class="action-card" data-action="services"><div class="action-icon"><i class="fas fa-handshake"></i></div><div class="action-title">Услуги</div><div class="action-desc">Шиномонтаж, мойка и др.</div></div>
+        <div class="action-card" data-action="promotions"><div class="action-icon"><i class="fas fa-gift"></i></div><div class="action-title">Акции и бонусы</div><div class="action-desc">Будь в курсе всех новинок</div></div>
+        <div class="action-card" data-action="history"><div class="action-icon"><i class="fas fa-receipt"></i></div><div class="action-title">Моя история</div><div class="action-desc">История платежей всегда под рукой</div></div>
+      </div>
+
+      <div class="coffee-promo" onclick="goTo('coffee-menu', true)">
+        <div class="promo-text"><h3>Заправься на 25 л.</h3><p>и получи капучино в подарок</p></div>
+        <div class="promo-icon"><i class="fas fa-mug-hot"></i></div>
+      </div>
+
+      <div class="qr-block" onclick="goTo('qr-pay', true)">
+        <div class="qr-icon"><i class="fas fa-qrcode"></i></div>
+        <div class="qr-text"><h4>Ваш уникальный код</h4><p>Покажите кассиру для оплаты на кассе</p></div>
+      </div>
+
+      <div class="news-section">
+        <div class="news-item"><div class="news-text">В сети АЗС ЮГ ТРАНС появилась доставка продуктов на дом с мобильного приложения</div><div class="news-date"><i class="far fa-calendar-alt"></i> 09.03.2024</div></div>
+        <div class="news-item"><div class="news-text">Качественное топливо — сертификаты подтверждают чистоту и надёжность поставщика</div><div class="news-date"><i class="far fa-calendar-alt"></i> 09.03.2024</div></div>
+        <div class="news-item"><div class="news-text">Кэшбэк 5% на каждый налив с мобильного приложения — без ограничения по сроку</div><div class="news-date"><i class="far fa-calendar-alt"></i> 09.03.2024</div></div>
+      </div>
+    </div>
+
+    <!-- ========== ТОПЛИВО: МЕТОД ========== -->
+    <div id="screen-fuel" data-page="Топливо-1" class="screen">
+      <div class="fuel-method-container">
+        <div class="fuel-method-title">Выберите метод</div>
+        <div class="method-cards">
+          <div class="method-card" onclick="startQrScan()"><i class="fas fa-camera"></i><span>Сканировать QR с колонки</span></div>
+          <div class="method-card" onclick="goTo('fuel-station', true)"><i class="fas fa-list-ul"></i><span>Выбрать колонку из списка</span></div>
+          <div class="method-card" onclick="alert('📞 Свяжитесь с оператором: 8-800-555-35-35')"><i class="fas fa-question-circle"></i><span>Мне нужна помощь</span></div>
+        </div>
+        <div class="info-card"><div class="info-icon"><i class="fas fa-info-circle"></i></div><div class="info-text"><h4>Выберите метод определения колонки</h4><p>Для начала налива выберите один из способов ниже — по QR-коду или вручную из списка.</p></div></div>
+        <div class="info-card"><div class="info-icon"><i class="fas fa-qrcode"></i></div><div class="info-text"><h4>Сканируйте QR-код с колонки</h4><p>АЗС и номер колонки определятся автоматически, налив начнётся сразу после подтверждения.</p></div></div>
+        <div class="info-card"><div class="info-icon"><i class="fas fa-list-ul"></i></div><div class="info-text"><h4>Выберите колонку из списка</h4><p>Вручную выберите нужную АЗС и номер колонки, если геолокация отключена.</p></div></div>
+      </div>
+    </div>
+
+    <!-- ========== ТОПЛИВО: АЗС ========== -->
+    <div id="screen-fuel-station" data-page="Топливо-2" class="screen">
+      <div class="sub-header"><button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h2>АЗС и колонка</h2></div>
+      <div class="error-card"><i class="fas fa-map-marker-alt"></i><span>Не удалось определить АЗС автоматически. Выберите вручную.</span></div>
+      <div style="padding:0 16px;">
+        <label class="field-label">Выбор АЗС</label>
+        <select id="stationSelect" class="native-select">
+          <option value="" disabled selected>Выберите АЗС</option>
+          <option>Проспект Насрутдинова, 7</option>
+          <option>ул. Ленина, 114</option>
+          <option>Трасса «Кавказ», 512 км</option>
+        </select>
+        <label class="field-label">Выбор колонки</label>
+        <select id="pumpSelect" class="native-select">
+          <option value="" disabled selected>Выберите колонку</option>
+          <option>№ 1</option><option>№ 2</option><option>№ 3</option><option>№ 4</option>
+          <option>№ 5</option><option>№ 6</option><option>№ 7</option><option>№ 8</option>
+        </select>
+        <button class="primary-btn" id="confirmStationBtn" disabled>Перейти далее</button>
+      </div>
+      <div class="info-card" style="margin:16px;"><div class="info-icon"><i class="fas fa-gift"></i></div><div class="info-text"><h4>Кэшбэк за каждый налив</h4><p>После завершения налива начислим 5% от суммы обратно на ваш счёт.</p></div></div>
+    </div>
+
+    <!-- ========== ТОПЛИВО: ТИП ========== -->
+    <div id="screen-fuel-type" data-page="Топливо-3" class="screen">
+      <div class="sub-header"><button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h2>Выберите тип топлива</h2></div>
+      <div class="fuel-type-list" id="fuelTypeList">
+        <div class="fuel-type-card" data-fuel="АИ-92" data-price="56"><span class="ft-name">АИ-92</span><span class="ft-price">56 ₽/л</span></div>
+        <div class="fuel-type-card" data-fuel="АИ-95" data-price="58"><span class="ft-name">АИ-95</span><span class="ft-price">58 ₽/л</span></div>
+        <div class="fuel-type-card" data-fuel="АИ-100" data-price="64"><span class="ft-name">АИ-100</span><span class="ft-price">64 ₽/л</span></div>
+        <div class="fuel-type-card" data-fuel="ДТ" data-price="60"><span class="ft-name">Дизельное топливо</span><span class="ft-price">60 ₽/л</span></div>
+      </div>
+      <div class="error-card"><i class="fas fa-exclamation-triangle"></i><span>Будьте внимательны при выборе — за налив неверного типа топлива станция ответственности не несёт.</span></div>
+    </div>
+
+    <!-- ========== ТОПЛИВО: СУММА / КОЛОНКА ========== -->
+    <div id="screen-fuel-pump" data-page="Топливо-4" class="screen">
+      <div class="sub-header"><button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h2 id="pumpTitle">АИ-92</h2></div>
+      <div class="pump-summary">
+        <div class="pump-fuel" id="pumpFuelName">АИ-92 · Колонка 2</div>
+        <div class="pump-col" id="pumpStationName">Проспект Насрутдинова, 7</div>
+      </div>
+      <div class="fill-control">
+        <div class="fill-slider-wrap">
+          <input type="range" id="fillRange" class="fill-range" min="1" max="60" value="22" step="1">
+        </div>
+        <div class="fill-fields">
+          <label class="field-label" style="margin-top:0;">Литры</label>
+          <input type="number" id="litersInput" class="fill-input" value="22">
+          <label class="field-label">Сумма, ₽</label>
+          <input type="number" id="sumInput" class="fill-input" value="1232">
+        </div>
+      </div>
+      <div class="fill-big-display">
+        <div class="fbd-liters" id="bigLiters">22 л</div>
+        <div class="fbd-sum" id="bigSum">1 232 ₽</div>
+      </div>
+      <div style="padding:0 16px;">
+        <button class="primary-btn" onclick="confirmFuelAmount()">Начать налив</button>
+        <button class="secondary-btn" onclick="goBack()">Вернуться назад</button>
+      </div>
+    </div>
+
+    <!-- ========== ТОПЛИВО: ПИСТОЛЕТ ========== -->
+    <div id="screen-fuel-insert" data-page="Топливо-5" class="screen fill immersive-target">
+      <div class="immersive-screen">
+        <div class="im-icon"><i class="fas fa-gas-pump"></i></div>
+        <h2 id="insertFuelName">АИ-92</h2>
+        <p>Для начала налива топлива необходимо вставить пистолет в бак автомобиля</p>
+        <button class="primary-btn" onclick="beginFillAnimation()">Начать налив</button>
+        <button class="secondary-btn" style="background:transparent;border-color:rgba(255,255,255,.3);color:white;" onclick="goBack()">Назад</button>
+      </div>
+    </div>
+
+    <!-- ========== ТОПЛИВО: ИДЁТ НАЛИВ ========== -->
+    <div id="screen-fuel-progress" data-page="Топливо-6" class="screen fill immersive-target">
+      <div class="immersive-screen">
+        <h2 id="progressFuelName" style="margin-bottom:22px;">АИ-92 · Идёт налив...</h2>
+        <div class="progress-ring-wrap">
+          <svg width="200" height="200" viewBox="0 0 200 200">
+            <circle class="progress-ring-bg" cx="100" cy="100" r="86"></circle>
+            <circle class="progress-ring-fg" id="progressRingFg" cx="100" cy="100" r="86" stroke-dasharray="540" stroke-dashoffset="540"></circle>
+          </svg>
+          <div class="progress-ring-center"><div class="pct" id="progressPct">0%</div><div class="lbl">заправлено</div></div>
+        </div>
+        <div class="progress-stats">
+          <div><div class="val" id="progressLiters">0,0</div><div class="lbl">литры</div></div>
+          <div><div class="val" id="progressSum">0 ₽</div><div class="lbl">сумма</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ТОПЛИВО: ГОТОВО ========== -->
+    <div id="screen-fuel-done" data-page="Топливо-7" class="screen fill immersive-target">
+      <div class="immersive-screen success">
+        <div class="im-icon"><i class="fas fa-check"></i></div>
+        <h2>Автомобиль заправлен</h2>
+        <p>Спасибо, что вы с нами!</p>
+        <div class="receipt-card">
+          <div class="receipt-row"><span>Заправлено</span><span id="doneLiters">25 л.</span></div>
+          <div class="receipt-row"><span>Списано</span><span id="doneSum">2 500 ₽</span></div>
+          <div class="receipt-row"><span>Начислен кэшбэк</span><span id="doneCashback">+125 ₽</span></div>
+          <div class="receipt-row total"><span>Итого списано</span><span id="doneTotal">6 300 ₽</span></div>
+        </div>
+        <button class="primary-btn light" onclick="finishFuelFlow()">Готово</button>
+      </div>
+    </div>
+
+    <!-- ========== БАЛАНС ========== -->
+    <div id="screen-balance" data-page="Баланс-1" class="screen">
+      <div class="balance-hero"><div class="amount" id="balanceHeroVal">8 500 ₽</div><div class="label">Ваш текущий баланс</div></div>
+      <div class="pill-tabs">
+        <div class="pill-tab active" data-tab="topup" onclick="setBalanceTab('topup')">Пополнение</div>
+        <div class="pill-tab" data-tab="transfer" onclick="setBalanceTab('transfer')">Перевод на номер</div>
+      </div>
+
+      <div class="balance-panel active" data-panel="topup">
+        <label class="field-label">Введите сумму</label>
+        <input type="number" placeholder="0 ₽" id="topupAmount">
+        <button class="primary-btn" id="topupBtn">Пополнить через СБП</button>
+        <div class="info-card" style="margin-top:16px;"><div class="info-icon"><i class="fas fa-shield-alt"></i></div><div class="info-text"><h4>Безопасная оплата</h4><p>Мы не храним данные ваших карт и не запрашиваем коды из банковских приложений.</p></div></div>
+        <div class="info-card"><div class="info-icon"><i class="fas fa-cash-register"></i></div><div class="info-text"><h4>Можно пополнить на кассе</h4><p>Внесите наличные или оплатите картой на кассе любой АЗС сети ЮГ ТРАНС.</p></div></div>
+      </div>
+
+      <div class="balance-panel" data-panel="transfer">
+        <label class="field-label">Кому переводим</label>
+        <div class="transfer-target-name" id="transferTargetName"><i class="fas fa-user"></i><span></span></div>
+        <input type="tel" placeholder="Номер телефона" id="transferPhone">
+        <div class="contact-row">
+          <div class="contact-chip" onclick="pickContact('Расул Алиев', '+7 928 000 11 22')">Расул Алиев</div>
+          <div class="contact-chip" onclick="pickContact('Али Мусаев', '+7 928 000 33 44')">Али Мусаев</div>
+          <div class="contact-chip" onclick="pickContact('Магомед Исмаилов', '+7 928 000 55 66')">Магомед Исмаилов</div>
+        </div>
+        <label class="field-label">Сумма перевода</label>
+        <input type="number" placeholder="0 ₽" id="transferAmount">
+        <button class="primary-btn" id="transferBtn">Перевести</button>
+        <div class="info-card" style="margin-top:16px;"><div class="info-icon"><i class="fas fa-info-circle"></i></div><div class="info-text"><h4>Кому можно перевести?</h4><p>Только пользователям приложения ЮГ ТРАНС — по номеру телефона или из списка контактов.</p></div></div>
+      </div>
+    </div>
+
+    <!-- ========== БАЛАНС: УСПЕХ ========== -->
+    <div id="screen-balance-success" data-page="Баланс-2" class="screen fill immersive-target">
+      <div class="immersive-screen success">
+        <div class="im-icon"><i class="fas fa-check"></i></div>
+        <h2>Оплата прошла успешно</h2>
+        <p id="balanceSuccessText">Баланс пополнен</p>
+        <button class="primary-btn light" onclick="goTo('balance', true)">Готово</button>
+      </div>
+    </div>
+
+    <!-- ========== ПЕРЕВОД: УСПЕХ ========== -->
+    <div id="screen-transfer-success" data-page="Баланс-3" class="screen fill immersive-target">
+      <div class="immersive-screen success">
+        <div class="im-icon"><i class="fas fa-check"></i></div>
+        <h2>Перевод выполнен успешно</h2>
+        <p id="transferSuccessText">Средства отправлены</p>
+        <button class="primary-btn light" onclick="goTo('balance', true)">Готово</button>
+      </div>
+    </div>
+
+    <!-- ========== КОФЕ: МЕНЮ ========== -->
+    <div id="screen-coffee-menu" data-page="Главная-2" class="screen">
+      <div class="sub-header"><button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h2>Кофе</h2></div>
+      <div class="coffee-tabs"><span class="coffee-tab-btn active">Кофе</span><span class="coffee-tab-btn">Покупки</span></div>
+      <div class="promo-banner b2" style="margin:0 16px 16px;"><h4>Кофе в подарок</h4><p>Выберите и наслаждайтесь вкусом любимого напитка</p></div>
+      <div class="drink-grid" id="drinkGrid">
+        <div class="drink-card" data-drink="Американо 200 мл" data-price="120"><i class="fas fa-mug-saucer drink-icon"></i><h4>Американо</h4><p>200 мл</p><div class="price">120 ₽</div></div>
+        <div class="drink-card" data-drink="Американо 300 мл" data-price="200"><i class="fas fa-mug-saucer drink-icon"></i><h4>Американо</h4><p>300 мл</p><div class="price">200 ₽</div></div>
+        <div class="drink-card" data-drink="Капучино 200 мл" data-price="120"><i class="fas fa-mug-hot drink-icon"></i><h4>Капучино</h4><p>200 мл</p><div class="price">120 ₽</div></div>
+        <div class="drink-card" data-drink="Капучино 300 мл" data-price="200"><i class="fas fa-mug-hot drink-icon"></i><h4>Капучино</h4><p>300 мл</p><div class="price">200 ₽</div></div>
+      </div>
+      <div style="padding:0 16px;"><button class="primary-btn" id="confirmDrinkBtn" disabled onclick="goTo('coffee-confirm', true)">Подтвердите выбор</button></div>
+    </div>
+
+    <!-- ========== КОФЕ: ПОДТВЕРЖДЕНИЕ ========== -->
+    <div id="screen-coffee-confirm" data-page="Главная-3" class="screen">
+      <div class="sub-header"><button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h2>Подтвердите выбор</h2></div>
+      <div class="confirm-card">
+        <i class="fas fa-mug-hot drink-icon"></i>
+        <h3 id="confirmDrinkName">Американо 200 мл</h3>
+        <p id="confirmDrinkPrice">120 ₽</p>
+      </div>
+      <div style="padding:0 16px;"><button class="primary-btn" onclick="goTo('coffee-qr', true)">Оплатить и получить QR</button></div>
+    </div>
+
+    <!-- ========== КОФЕ: QR ========== -->
+    <div id="screen-coffee-qr" data-page="Главная-4" class="screen">
+      <div class="sub-header"><button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h2>Покупка</h2></div>
+      <div style="padding:6px 16px 0;">
+        <div class="qr-frame"><i class="fas fa-qrcode"></i><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
+        <p style="text-align:center;font-size:13px;color:var(--primary-mid);padding:0 16px;">Поднесите экран телефона QR-кодом к сканеру возле кофейной машины и нажмите кнопку на экране кофемашины для налива напитка</p>
+      </div>
+      <div class="method-title" style="padding:20px 16px 8px;font-size:16px;">Вы покупали сегодня</div>
+      <div class="history-chip-row">
+        <div class="history-chip"><i class="fas fa-mug-saucer"></i>Американо<br>200 мл</div>
+        <div class="history-chip"><i class="fas fa-mug-saucer"></i>Американо<br>200 мл</div>
+        <div class="history-chip"><i class="fas fa-mug-hot"></i>Капучино<br>200 мл</div>
+      </div>
+      <div style="padding:20px 16px 0;"><button class="primary-btn" onclick="goTo('main', true)">Готово</button></div>
+    </div>
+
+    <!-- ========== УСЛУГИ ========== -->
+    <div id="screen-services" data-page="Услуги-1" class="screen">
+      <div class="sub-header"><button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h2>Наши услуги</h2></div>
+      <div class="services-list">
+        <div class="service-item" data-service="food-delivery"><i class="fas fa-utensils"></i><span>Доставка еды</span><i class="fas fa-chevron-right"></i></div>
+        <div class="service-item" data-service="grocery-delivery"><i class="fas fa-shopping-basket"></i><span>Доставка продуктов</span><i class="fas fa-chevron-right"></i></div>
+        <div class="service-item" data-service="tire-fitting"><i class="fas fa-compact-disc"></i><span>Шиномонтаж</span><i class="fas fa-chevron-right"></i></div>
+        <div class="service-item" data-service="auto-shop"><i class="fas fa-store"></i><span>Автомагазин</span><i class="fas fa-chevron-right"></i></div>
+        <div class="service-item" data-service="auto-service"><i class="fas fa-wrench"></i><span>Автосервис</span><i class="fas fa-chevron-right"></i></div>
+        <div class="service-item" data-service="car-wash"><i class="fas fa-soap"></i><span>Мойка автомобиля</span><i class="fas fa-chevron-right"></i></div>
+        <div class="service-item" data-service="fuel-delivery"><i class="fas fa-truck-fast"></i><span>Заказ подвоза топлива</span><i class="fas fa-chevron-right"></i></div>
+        <div class="service-item" data-service="osago"><i class="fas fa-file-contract"></i><span>Оформить ОСАГО</span><i class="fas fa-chevron-right"></i></div>
+      </div>
+    </div>
+
+    <!-- ========== ПРОФИЛЬ ========== -->
+    <div id="screen-profile" data-page="Профиль-1" class="screen">
+      <div class="profile-full">
+        <div class="avatar-large"><i class="fas fa-user-circle"></i></div>
+        <div class="name">Алиев Шамиль</div>
+        <div class="phone"><i class="fas fa-phone-alt"></i> +7 989 866 11 66</div>
+      </div>
+      <div class="profile-menu">
+        <div class="profile-menu-item" onclick="alert('История операций пуста')"><i class="fas fa-history"></i> История операций <i class="fas fa-chevron-right"></i></div>
+        <div class="profile-menu-item" onclick="goTo('promotions', true)"><i class="fas fa-gift"></i> Акции и бонусы <i class="fas fa-chevron-right"></i></div>
+        <div class="profile-menu-item" onclick="alert('Новости компании ЮГ ТРАНС')"><i class="fas fa-newspaper"></i> Новости компании <i class="fas fa-chevron-right"></i></div>
+        <div class="profile-menu-item" onclick="alert('ЮГ ТРАНС — сеть современных АЗС с магазинами и кафе 24/7')"><i class="fas fa-building"></i> О заправочной станции <i class="fas fa-chevron-right"></i></div>
+        <div class="profile-menu-item" onclick="alert('ЮГ ТРАНС, версия 1.0')"><i class="fas fa-info-circle"></i> О приложении <i class="fas fa-chevron-right"></i></div>
+        <div class="profile-menu-item" onclick="alert('Настройки приложения')"><i class="fas fa-cog"></i> Настройки <i class="fas fa-chevron-right"></i></div>
+        <div class="profile-menu-item" onclick="alert('8-800-555-35-35')"><i class="fas fa-question-circle"></i> Помощь <i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="linked-block">
+        <div class="linked-header"><i class="fas fa-users"></i> Связанные аккаунты</div>
+
+        <div class="linked-state active" data-state="empty">
+          <div class="linked-empty"><p><i class="fas fa-user-friends"></i> У вас пока нет связанных аккаунтов</p><button class="invite-btn" onclick="alert('Приглашение отправлено')"><i class="fas fa-envelope"></i> Пригласить пользователя</button></div>
+        </div>
+
+        <div class="linked-state" data-state="unavailable">
+          <div class="linked-empty"><p><i class="fas fa-lock"></i> Связанные аккаунты недоступны</p><p style="margin-top:-4px;">Ваш аккаунт уже привязан к другому счёту</p></div>
+        </div>
+
+        <div class="linked-state" data-state="linked">
+          <div class="linked-list">
+            <div class="linked-user"><div class="avatar"><i class="fas fa-user"></i></div><span>Расул Алиев</span></div>
+            <div class="linked-user"><div class="avatar"><i class="fas fa-user"></i></div><span>Али Мусаев</span></div>
+            <div class="linked-user"><div class="avatar"><i class="fas fa-user"></i></div><span>Магомед Исмаилов</span></div>
+          </div>
+          <button class="invite-btn" onclick="alert('Приглашение отправлено')"><i class="fas fa-envelope"></i> Пригласить пользователя</button>
+        </div>
+
+        <div class="linked-demo-switch">
+          <span onclick="setLinkedState('empty')" data-dot="empty" class="active"></span>
+          <span onclick="setLinkedState('unavailable')" data-dot="unavailable"></span>
+          <span onclick="setLinkedState('linked')" data-dot="linked"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== АКЦИИ И БОНУСЫ ========== -->
+    <div id="screen-promotions" data-page="Главная-5" class="screen">
+      <div class="sub-header"><button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h2>Акции и бонусы</h2></div>
+      <div class="promo-banner b1"><h4>Будь в курсе всех новинок</h4><p>Подпишитесь на push-уведомления об акциях сети ЮГ ТРАНС</p></div>
+      <div class="promo-banner b2"><h4>Кэшбэк 5% на топливо</h4><p>Начисляется автоматически при каждом наливе через приложение</p></div>
+      <div class="promo-banner b3"><h4>−50% на кофе</h4><p>Действует на все напитки при оплате через приложение</p></div>
+    </div>
+
+    <!-- ========== МОЙ QR ДЛЯ ОПЛАТЫ ========== -->
+    <div id="screen-qr-pay" data-page="Главная-6" class="screen">
+      <div class="sub-header"><button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h2>Ваш уникальный код</h2></div>
+      <div style="padding:10px 16px 0;">
+        <div class="qr-frame" style="width:220px;height:220px;"><i class="fas fa-qrcode" style="font-size:130px;"></i><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
+        <p style="text-align:center;font-size:14px;color:var(--primary-mid);padding:10px 8px 0;">Покажите код кассиру для проведения оплаты. Кассиру нужно просканировать QR-код с экрана вашего телефона.</p>
+      </div>
+      <div class="info-card" style="margin:20px 16px 0;"><div class="info-icon"><i class="fas fa-info-circle"></i></div><div class="info-text"><h4>Для чего нужен код?</h4><p>Вы можете оплатить покупки на кассах любой АЗС сети ЮГ ТРАНС, не доставая карту или наличные.</p></div></div>
+    </div>
+
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-nav="fuel"><i class="fas fa-gas-pump"></i><span>Топливо</span></div>
+    <div class="nav-item" data-nav="balance"><i class="fas fa-wallet"></i><span>Баланс</span></div>
+    <div class="nav-item active" data-nav="main"><i class="fas fa-home"></i><span>Главная</span><div class="dot"></div></div>
+    <div class="nav-item" data-nav="services"><i class="fas fa-handshake"></i><span>Услуги</span></div>
+    <div class="nav-item" data-nav="profile"><i class="fas fa-user"></i><span>Профиль</span></div>
+  </div>
+</div>
+
+<script>
+/* ===================== БАЛАНС (сквозное состояние) ===================== */
+let appBalance = 8500;
+function formatMoney(n){ return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
+function renderBalance(){
+  document.getElementById('balanceTopVal').textContent = formatMoney(appBalance);
+  const hero = document.getElementById('balanceHeroVal');
+  if (hero) hero.textContent = formatMoney(appBalance);
+}
+
+/* ===================== НАВИГАЦИЯ ===================== */
+const TOP_LEVEL = ['main','fuel','balance','services','profile'];
+const IMMERSIVE = ['auth','fuel-insert','fuel-progress','fuel-done','balance-success','transfer-success'];
+let navStack = ['main'];
+const appRoot = document.getElementById('appRoot');
+
+function renderScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + id);
+  if (el) el.classList.add('active');
+  appRoot.classList.toggle('immersive', IMMERSIVE.includes(id));
+  document.getElementById('screensContainer').scrollTop = 0;
+
+  document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+  if (TOP_LEVEL.includes(id)){
+    const activeNav = document.querySelector(`.nav-item[data-nav="${id}"]`);
+    if (activeNav) activeNav.classList.add('active');
+  }
+}
+
+// goTo(id, push) — push=true добавляет экран в стек навигации (для кнопки "назад")
+function goTo(id, push){
+  if (TOP_LEVEL.includes(id)) {
+    navStack = [id];
+  } else if (push) {
+    navStack.push(id);
+  } else {
+    navStack[navStack.length - 1] = id;
+  }
+  renderScreen(id);
+}
+
+function goBack(){
+  if (navStack.length > 1) navStack.pop();
+  renderScreen(navStack[navStack.length - 1]);
+}
+
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-nav');
+    if (target) goTo(target);
+  });
+});
+
+document.getElementById('authLoginBtn').addEventListener('click', () => goTo('main'));
+document.getElementById('balanceTopBtn').addEventListener('click', () => goTo('balance', true));
+
+document.querySelectorAll('.action-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const act = card.getAttribute('data-action');
+    if (act === 'balance') goTo('balance', true);
+    else if (act === 'transfer') { goTo('balance', true); setBalanceTab('transfer'); }
+    else if (act === 'fuel-tile') goTo('fuel', true);
+    else if (act === 'services') goTo('services', true);
+    else if (act === 'promotions') goTo('promotions', true);
+    else if (act === 'history') alert('🧾 История платежей пуста — здесь появятся ваши заправки, переводы и покупки кофе');
+  });
+});
+
+function startQrScan(){
+  alert('📷 Наведите камеру на QR-код, наклеенный на колонке');
+}
+
+/* ===================== ТОПЛИВО ===================== */
+let fuelState = { station: '', pumpNumber: '', fuel: 'АИ-92', price: 56, sum: 1232, liters: 22 };
+
+const stationSelect = document.getElementById('stationSelect');
+const pumpSelect = document.getElementById('pumpSelect');
+const confirmStationBtn = document.getElementById('confirmStationBtn');
+
+function checkStationForm(){
+  confirmStationBtn.disabled = !(stationSelect.value && pumpSelect.value);
+}
+stationSelect.addEventListener('change', checkStationForm);
+pumpSelect.addEventListener('change', checkStationForm);
+confirmStationBtn.addEventListener('click', () => {
+  fuelState.station = stationSelect.value;
+  fuelState.pumpNumber = pumpSelect.value;
+  goTo('fuel-type', true);
+});
+
+document.querySelectorAll('.fuel-type-card').forEach(card => {
+  card.addEventListener('click', () => {
+    fuelState.fuel = card.getAttribute('data-fuel');
+    fuelState.price = parseFloat(card.getAttribute('data-price'));
+    document.getElementById('pumpTitle').textContent = fuelState.fuel;
+    document.getElementById('pumpFuelName').textContent = fuelState.fuel + ' · Колонка ' + fuelState.pumpNumber.replace('№ ', '');
+    document.getElementById('pumpStationName').textContent = fuelState.station;
+    document.getElementById('insertFuelName').textContent = fuelState.fuel;
+    initFillControl();
+    goTo('fuel-pump', true);
+  });
+});
+
+/* ---- Литры ⇄ сумма, вертикальный ползунок-«бак» ---- */
+const fillRange = document.getElementById('fillRange');
+const litersInput = document.getElementById('litersInput');
+const sumInput = document.getElementById('sumInput');
+const bigLiters = document.getElementById('bigLiters');
+const bigSum = document.getElementById('bigSum');
+
+function paintFillTrack(){
+  const pct = (fillRange.value - fillRange.min) / (fillRange.max - fillRange.min) * 100;
+  fillRange.style.background = `linear-gradient(to right, var(--primary) ${pct}%, var(--border) ${pct}%)`;
+}
+
+function setFillFromLiters(liters){
+  liters = Math.max(1, Math.min(60, liters));
+  fuelState.liters = liters;
+  fuelState.sum = Math.round(liters * fuelState.price);
+  litersInput.value = liters;
+  sumInput.value = fuelState.sum;
+  fillRange.value = liters;
+  bigLiters.textContent = liters + ' л';
+  bigSum.textContent = fuelState.sum.toLocaleString('ru-RU') + ' ₽';
+  paintFillTrack();
+}
+
+function setFillFromSum(sum){
+  sum = Math.max(fuelState.price, Math.min(60 * fuelState.price, sum));
+  const liters = Math.round((sum / fuelState.price) * 10) / 10;
+  fuelState.liters = liters;
+  fuelState.sum = Math.round(sum);
+  sumInput.value = fuelState.sum;
+  litersInput.value = liters;
+  fillRange.value = Math.round(liters);
+  bigLiters.textContent = liters + ' л';
+  bigSum.textContent = fuelState.sum.toLocaleString('ru-RU') + ' ₽';
+  paintFillTrack();
+}
+
+function initFillControl(){
+  fillRange.max = 60;
+  setFillFromLiters(22);
+}
+
+fillRange.addEventListener('input', () => setFillFromLiters(parseFloat(fillRange.value)));
+litersInput.addEventListener('input', () => { if (litersInput.value) setFillFromLiters(parseFloat(litersInput.value)); });
+sumInput.addEventListener('input', () => { if (sumInput.value) setFillFromSum(parseFloat(sumInput.value)); });
+
+function confirmFuelAmount(){
+  goTo('fuel-insert', true);
+}
+
+function beginFillAnimation(){
+  goTo('fuel-progress', true);
+  document.getElementById('progressFuelName').textContent = fuelState.fuel + ' · Идёт налив...';
+  const circumference = 540;
+  const ring = document.getElementById('progressRingFg');
+  const pctEl = document.getElementById('progressPct');
+  const litersEl = document.getElementById('progressLiters');
+  const sumEl = document.getElementById('progressSum');
+  let pct = 0;
+  const duration = 3200, stepMs = 60;
+  const steps = duration / stepMs;
+  const interval = setInterval(() => {
+    pct += 100 / steps;
+    if (pct >= 100) { pct = 100; clearInterval(interval); setTimeout(showFuelDone, 500); }
+    ring.style.strokeDashoffset = circumference - (circumference * pct / 100);
+    pctEl.textContent = Math.round(pct) + '%';
+    litersEl.textContent = (fuelState.liters * pct / 100).toFixed(1);
+    sumEl.textContent = Math.round(fuelState.sum * pct / 100) + ' ₽';
+  }, stepMs);
+}
+
+function showFuelDone(){
+  const cashback = Math.round(fuelState.sum * 0.05);
+  document.getElementById('doneLiters').textContent = fuelState.liters.toFixed(1) + ' л.';
+  document.getElementById('doneSum').textContent = fuelState.sum + ' ₽';
+  document.getElementById('doneCashback').textContent = '+' + cashback + ' ₽';
+  document.getElementById('doneTotal').textContent = fuelState.sum + ' ₽';
+  appBalance += cashback - fuelState.sum;
+  renderBalance();
+  goTo('fuel-done', true);
+}
+
+function finishFuelFlow(){ goTo('main'); }
+
+/* ===================== БАЛАНС / ПЕРЕВОДЫ ===================== */
+function setBalanceTab(tab){
+  document.querySelectorAll('.pill-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === tab));
+  document.querySelectorAll('.balance-panel').forEach(p => p.classList.toggle('active', p.getAttribute('data-panel') === tab));
+}
+
+function pickContact(name, phone){
+  document.getElementById('transferPhone').value = phone;
+  const el = document.getElementById('transferTargetName');
+  el.querySelector('span').textContent = name;
+  el.classList.add('show');
+}
+
+document.getElementById('transferPhone').addEventListener('input', () => {
+  const el = document.getElementById('transferTargetName');
+  el.classList.remove('show');
+});
+
+document.getElementById('topupBtn').addEventListener('click', () => {
+  const val = parseFloat(document.getElementById('topupAmount').value) || 0;
+  appBalance += val;
+  renderBalance();
+  document.getElementById('balanceSuccessText').textContent = 'Баланс пополнен на ' + formatMoney(val);
+  goTo('balance-success', true);
+});
+
+document.getElementById('transferBtn').addEventListener('click', () => {
+  const val = parseFloat(document.getElementById('transferAmount').value) || 0;
+  appBalance -= val;
+  renderBalance();
+  document.getElementById('transferSuccessText').textContent = 'Отправлено ' + formatMoney(val);
+  goTo('transfer-success', true);
+});
+
+/* ===================== КОФЕ ===================== */
+let drinkChoice = null;
+document.querySelectorAll('.drink-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.drink-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    drinkChoice = { name: card.getAttribute('data-drink'), price: card.getAttribute('data-price') };
+    document.getElementById('confirmDrinkBtn').disabled = false;
+  });
+});
+document.getElementById('confirmDrinkBtn').addEventListener('click', () => {
+  if (!drinkChoice) return;
+  document.getElementById('confirmDrinkName').textContent = drinkChoice.name;
+  document.getElementById('confirmDrinkPrice').textContent = drinkChoice.price + ' ₽';
+});
+
+/* ===================== УСЛУГИ ===================== */
+document.querySelectorAll('.service-item').forEach(item => {
+  item.addEventListener('click', function(){
+    const service = this.getAttribute('data-service');
+    switch(service){
+      case 'food-delivery':
+      case 'grocery-delivery':
+        window.open('https://yugtrans.shop/', '_blank'); break;
+      case 'tire-fitting':
+        alert('🛞 Прайс на шиномонтаж:\n- Снятие/установка колеса — 500₽\n- Балансировка — 300₽\n- Ремонт прокола — 700₽'); break;
+      case 'auto-shop':
+        alert('🛒 Автомагазин (цены):\n- Масло моторное 5W-40 — 2500₽\n- Фильтр масляный — 500₽\n- Колодки тормозные — 3500₽'); break;
+      case 'auto-service':
+        alert('🔧 Автосервис (услуги):\n- Замена масла — 1500₽\n- Диагностика ходовой — 1000₽\n- Регулировка развала-схождения — 2000₽'); break;
+      case 'car-wash':
+        alert('🚗 Мойка автомобиля:\n- Бесконтактная мойка — 800₽\n- Мойка с полировкой — 1500₽\n- Химчистка салона — 2500₽'); break;
+      case 'fuel-delivery':
+        alert('⛽ Заказ подвоза топлива:\n- Доставка до 100 л — 500₽\n- Доставка от 100 до 500 л — 800₽\n- Доставка свыше 500 л — 1000₽'); break;
+      case 'osago':
+        alert('📄 Оформление ОСАГО через партнёров: более 50 страховых компаний'); break;
+      default: alert('Информация временно недоступна');
+    }
+  });
+});
+
+function setLinkedState(state){
+  document.querySelectorAll('.linked-state').forEach(el => el.classList.toggle('active', el.getAttribute('data-state') === state));
+  document.querySelectorAll('.linked-demo-switch span').forEach(el => el.classList.toggle('active', el.getAttribute('data-dot') === state));
+}
+
+paintFillTrack();
+renderBalance();
+</script>
+</body>
+</html>
