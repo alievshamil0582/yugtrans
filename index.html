@@ -43,6 +43,7 @@
     <!-- ========== ГЛАВНАЯ ========== -->
     <div id="screen-main" data-page="Главная-1" class="screen">
       <div class="fuel-banner" onclick="goTo('fuel', true)">
+        <div class="fuel-badge"><i class="fas fa-gas-pump"></i> Заправить</div>
         <svg class="fuel-arrow-mark" width="46" height="46" viewBox="0 0 100 100"><polygon points="50,15 82,80 50,58 18,80" fill="rgba(255,255,255,0.35)"/></svg>
       </div>
 
@@ -149,13 +150,9 @@
         </div>
         <div class="fill-fields">
           <label class="field-label" style="margin-top:0;">Литры</label>
-          <div class="fill-field active" id="litersField" onclick="setActiveField('liters')">
-            <span id="litersValue">22</span><span class="cursor" id="litersCursor">|</span>
-          </div>
+          <input type="text" inputmode="decimal" autocomplete="off" class="fill-field active" id="litersField" value="22">
           <label class="field-label">Сумма, ₽</label>
-          <div class="fill-field" id="sumField" onclick="setActiveField('sum')">
-            <span id="sumValue">1232.00</span><span class="cursor" id="sumCursor" style="display:none;">|</span>
-          </div>
+          <input type="text" inputmode="decimal" autocomplete="off" class="fill-field" id="sumField" value="1232.00">
         </div>
       </div>
 
@@ -415,7 +412,7 @@
       <div class="sheet-header">
         <span class="sheet-cancel" onclick="closeSheet()">Отменить</span>
         <span class="sheet-title" id="sheetTitle">Выберите</span>
-        <span class="sheet-confirm" onclick="confirmSheet()">Подтвердить</span>
+        <span class="sheet-header-spacer"></span>
       </div>
       <div class="sheet-list" id="sheetList"></div>
     </div>
@@ -518,6 +515,7 @@ function openSheet(title, items, current, onConfirm){
       sheetSelected = item;
       document.querySelectorAll('.sheet-option').forEach(el => el.classList.remove('selected'));
       row.classList.add('selected');
+      setTimeout(confirmSheet, 150);
     };
     list.appendChild(row);
   });
@@ -570,23 +568,23 @@ document.querySelectorAll('.fuel-type-card').forEach(card => {
   });
 });
 
-/* ---- Литры ⇄ сумма: вертикальный «бак» + своя цифровая клавиатура ---- */
+/* ---- Литры ⇄ сумма: вертикальный «бак» + своя клавиатура + обычная клавиатура ---- */
 const MAX_LITERS = 60;
 let activeField = 'liters';
 let buf = { liters: '22', sum: '1232.00' };
 
 const fillBarFill = document.getElementById('fillBarFill');
 const fillBarLabel = document.getElementById('fillBarLabel');
-const litersValueEl = document.getElementById('litersValue');
-const sumValueEl = document.getElementById('sumValue');
+const litersFieldEl = document.getElementById('litersField');
+const sumFieldEl = document.getElementById('sumField');
 const bigLiters = document.getElementById('bigLiters');
 const bigSum = document.getElementById('bigSum');
 
 function renderFill(){
   const litersNum = parseFloat((buf.liters || '0').replace(',', '.')) || 0;
   const sumNum = parseFloat((buf.sum || '0').replace(',', '.')) || 0;
-  litersValueEl.textContent = buf.liters || '0';
-  sumValueEl.textContent = buf.sum || '0';
+  litersFieldEl.value = buf.liters || '0';
+  sumFieldEl.value = buf.sum || '0';
   const pct = Math.max(0, Math.min(100, (litersNum / MAX_LITERS) * 100));
   fillBarFill.style.height = pct + '%';
   fillBarLabel.textContent = Math.round(litersNum);
@@ -610,12 +608,11 @@ function recalc(source){
 
 function setActiveField(f){
   activeField = f;
-  document.getElementById('litersField').classList.toggle('active', f === 'liters');
-  document.getElementById('sumField').classList.toggle('active', f === 'sum');
-  document.getElementById('litersCursor').style.display = f === 'liters' ? 'inline-block' : 'none';
-  document.getElementById('sumCursor').style.display = f === 'sum' ? 'inline-block' : 'none';
+  litersFieldEl.classList.toggle('active', f === 'liters');
+  sumFieldEl.classList.toggle('active', f === 'sum');
 }
 
+/* Кастомная клавиатура на экране */
 function keypadPress(k){
   const cur = buf[activeField] || '';
   if (k === 'back'){
@@ -627,6 +624,20 @@ function keypadPress(k){
   }
   recalc(activeField);
 }
+
+/* Обычная клавиатура устройства — печатаем прямо в поле */
+litersFieldEl.addEventListener('focus', () => setActiveField('liters'));
+sumFieldEl.addEventListener('focus', () => setActiveField('sum'));
+litersFieldEl.addEventListener('input', () => {
+  buf.liters = litersFieldEl.value.replace(/[^0-9.,]/g, '');
+  recalc('liters');
+  litersFieldEl.value = buf.liters;
+});
+sumFieldEl.addEventListener('input', () => {
+  buf.sum = sumFieldEl.value.replace(/[^0-9.,]/g, '');
+  recalc('sum');
+  sumFieldEl.value = buf.sum;
+});
 
 function setFillFromBar(liters){
   liters = Math.max(0, Math.min(MAX_LITERS, Math.round(liters)));
