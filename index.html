@@ -93,18 +93,17 @@
       <div class="error-card"><i class="fas fa-map-marker-alt"></i><span>Не удалось определить АЗС автоматически. Выберите вручную.</span></div>
       <div style="padding:0 16px;">
         <label class="field-label">Выбор АЗС</label>
-        <select id="stationSelect" class="native-select">
-          <option value="" disabled selected>Выберите АЗС</option>
-          <option>Проспект Насрутдинова, 7</option>
-          <option>ул. Ленина, 114</option>
-          <option>Трасса «Кавказ», 512 км</option>
-        </select>
+        <div class="picker-field" id="stationPickerField" onclick="openStationSheet()">
+          <i class="fas fa-map-marker-alt"></i>
+          <span id="stationPickerValue" class="picker-placeholder">Выберите АЗС</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
         <label class="field-label">Выбор колонки</label>
-        <select id="pumpSelect" class="native-select">
-          <option value="" disabled selected>Выберите колонку</option>
-          <option>№ 1</option><option>№ 2</option><option>№ 3</option><option>№ 4</option>
-          <option>№ 5</option><option>№ 6</option><option>№ 7</option><option>№ 8</option>
-        </select>
+        <div class="picker-field" id="pumpPickerField" onclick="openPumpSheet()">
+          <i class="fas fa-gas-pump"></i>
+          <span id="pumpPickerValue" class="picker-placeholder">Выберите колонку</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
         <button class="primary-btn" id="confirmStationBtn" disabled>Перейти далее</button>
       </div>
       <div class="info-card" style="margin:16px;"><div class="info-icon"><i class="fas fa-gift"></i></div><div class="info-text"><h4>Кэшбэк за каждый налив</h4><p>После завершения налива начислим 5% от суммы обратно на ваш счёт.</p></div></div>
@@ -129,22 +128,58 @@
         <div class="pump-fuel" id="pumpFuelName">АИ-92 · Колонка 2</div>
         <div class="pump-col" id="pumpStationName">Проспект Насрутдинова, 7</div>
       </div>
-      <div class="fill-control">
-        <div class="fill-slider-wrap">
-          <input type="range" id="fillRange" class="fill-range" min="1" max="60" value="22" step="1">
+
+      <div class="fill-row">
+        <div class="fill-gauge">
+          <div class="fill-bar-wrap" id="fillBarWrap">
+            <div class="fill-bar-track">
+              <div class="fill-bar-fill" id="fillBarFill"></div>
+              <div class="fill-bar-label" id="fillBarLabel">22</div>
+            </div>
+          </div>
+          <div class="fill-scale">
+            <span class="tick">60</span>
+            <span class="tick">50</span>
+            <span class="tick">40</span>
+            <span class="tick">30</span>
+            <span class="tick">20</span>
+            <span class="tick">10</span>
+            <span class="tick">0</span>
+          </div>
         </div>
         <div class="fill-fields">
           <label class="field-label" style="margin-top:0;">Литры</label>
-          <input type="number" id="litersInput" class="fill-input" value="22">
+          <div class="fill-field active" id="litersField" onclick="setActiveField('liters')">
+            <span id="litersValue">22</span><span class="cursor" id="litersCursor">|</span>
+          </div>
           <label class="field-label">Сумма, ₽</label>
-          <input type="number" id="sumInput" class="fill-input" value="1232">
+          <div class="fill-field" id="sumField" onclick="setActiveField('sum')">
+            <span id="sumValue">1232.00</span><span class="cursor" id="sumCursor" style="display:none;">|</span>
+          </div>
         </div>
       </div>
+
       <div class="fill-big-display">
         <div class="fbd-liters" id="bigLiters">22 л</div>
         <div class="fbd-sum" id="bigSum">1 232 ₽</div>
       </div>
-      <div style="padding:0 16px;">
+
+      <div class="keypad">
+        <button onclick="keypadPress('1')">1</button>
+        <button onclick="keypadPress('2')">2</button>
+        <button onclick="keypadPress('3')">3</button>
+        <button onclick="keypadPress('4')">4</button>
+        <button onclick="keypadPress('5')">5</button>
+        <button onclick="keypadPress('6')">6</button>
+        <button onclick="keypadPress('7')">7</button>
+        <button onclick="keypadPress('8')">8</button>
+        <button onclick="keypadPress('9')">9</button>
+        <button onclick="keypadPress(',')">,</button>
+        <button onclick="keypadPress('0')">0</button>
+        <button class="back" onclick="keypadPress('back')"><i class="fas fa-delete-left"></i></button>
+      </div>
+
+      <div style="padding:4px 16px 0;">
         <button class="primary-btn" onclick="confirmFuelAmount()">Начать налив</button>
         <button class="secondary-btn" onclick="goBack()">Вернуться назад</button>
       </div>
@@ -374,6 +409,17 @@
     <div class="nav-item" data-nav="services"><i class="fas fa-handshake"></i><span>Услуги</span></div>
     <div class="nav-item" data-nav="profile"><i class="fas fa-user"></i><span>Профиль</span></div>
   </div>
+
+  <div class="sheet-overlay" id="sheetOverlay" onclick="if(event.target===this) closeSheet()">
+    <div class="sheet-modal">
+      <div class="sheet-header">
+        <span class="sheet-cancel" onclick="closeSheet()">Отменить</span>
+        <span class="sheet-title" id="sheetTitle">Выберите</span>
+        <span class="sheet-confirm" onclick="confirmSheet()">Подтвердить</span>
+      </div>
+      <div class="sheet-list" id="sheetList"></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -452,18 +498,62 @@ function startQrScan(){
 /* ===================== ТОПЛИВО ===================== */
 let fuelState = { station: '', pumpNumber: '', fuel: 'АИ-92', price: 56, sum: 1232, liters: 22 };
 
-const stationSelect = document.getElementById('stationSelect');
-const pumpSelect = document.getElementById('pumpSelect');
-const confirmStationBtn = document.getElementById('confirmStationBtn');
+/* ---- Универсальный нижний лист (bottom sheet) ---- */
+const STATIONS_LIST = ['Проспект Насрутдинова, 7', 'ул. Ленина, 114', 'Трасса «Кавказ», 512 км'];
+const PUMPS_LIST = ['№ 1', '№ 2', '№ 3', '№ 4', '№ 5', '№ 6', '№ 7', '№ 8'];
+let sheetConfirmCb = null;
+let sheetSelected = null;
 
-function checkStationForm(){
-  confirmStationBtn.disabled = !(stationSelect.value && pumpSelect.value);
+function openSheet(title, items, current, onConfirm){
+  sheetConfirmCb = onConfirm;
+  sheetSelected = current || null;
+  document.getElementById('sheetTitle').textContent = title;
+  const list = document.getElementById('sheetList');
+  list.innerHTML = '';
+  items.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'sheet-option' + (item === sheetSelected ? ' selected' : '');
+    row.textContent = item;
+    row.onclick = () => {
+      sheetSelected = item;
+      document.querySelectorAll('.sheet-option').forEach(el => el.classList.remove('selected'));
+      row.classList.add('selected');
+    };
+    list.appendChild(row);
+  });
+  document.getElementById('sheetOverlay').classList.add('open');
 }
-stationSelect.addEventListener('change', checkStationForm);
-pumpSelect.addEventListener('change', checkStationForm);
+function closeSheet(){
+  document.getElementById('sheetOverlay').classList.remove('open');
+}
+function confirmSheet(){
+  if (sheetConfirmCb && sheetSelected != null) sheetConfirmCb(sheetSelected);
+  closeSheet();
+}
+
+const confirmStationBtn = document.getElementById('confirmStationBtn');
+function checkStationForm(){
+  confirmStationBtn.disabled = !(fuelState.station && fuelState.pumpNumber);
+}
+function openStationSheet(){
+  openSheet('Выберите АЗС', STATIONS_LIST, fuelState.station, (val) => {
+    fuelState.station = val;
+    const el = document.getElementById('stationPickerValue');
+    el.textContent = val;
+    el.classList.remove('picker-placeholder');
+    checkStationForm();
+  });
+}
+function openPumpSheet(){
+  openSheet('Выберите колонку', PUMPS_LIST, fuelState.pumpNumber, (val) => {
+    fuelState.pumpNumber = val;
+    const el = document.getElementById('pumpPickerValue');
+    el.textContent = val;
+    el.classList.remove('picker-placeholder');
+    checkStationForm();
+  });
+}
 confirmStationBtn.addEventListener('click', () => {
-  fuelState.station = stationSelect.value;
-  fuelState.pumpNumber = pumpSelect.value;
   goTo('fuel-type', true);
 });
 
@@ -480,51 +570,94 @@ document.querySelectorAll('.fuel-type-card').forEach(card => {
   });
 });
 
-/* ---- Литры ⇄ сумма, вертикальный ползунок-«бак» ---- */
-const fillRange = document.getElementById('fillRange');
-const litersInput = document.getElementById('litersInput');
-const sumInput = document.getElementById('sumInput');
+/* ---- Литры ⇄ сумма: вертикальный «бак» + своя цифровая клавиатура ---- */
+const MAX_LITERS = 60;
+let activeField = 'liters';
+let buf = { liters: '22', sum: '1232.00' };
+
+const fillBarFill = document.getElementById('fillBarFill');
+const fillBarLabel = document.getElementById('fillBarLabel');
+const litersValueEl = document.getElementById('litersValue');
+const sumValueEl = document.getElementById('sumValue');
 const bigLiters = document.getElementById('bigLiters');
 const bigSum = document.getElementById('bigSum');
 
-function paintFillTrack(){
-  const pct = (fillRange.value - fillRange.min) / (fillRange.max - fillRange.min) * 100;
-  fillRange.style.background = `linear-gradient(to right, var(--primary) ${pct}%, var(--border) ${pct}%)`;
+function renderFill(){
+  const litersNum = parseFloat((buf.liters || '0').replace(',', '.')) || 0;
+  const sumNum = parseFloat((buf.sum || '0').replace(',', '.')) || 0;
+  litersValueEl.textContent = buf.liters || '0';
+  sumValueEl.textContent = buf.sum || '0';
+  const pct = Math.max(0, Math.min(100, (litersNum / MAX_LITERS) * 100));
+  fillBarFill.style.height = pct + '%';
+  fillBarLabel.textContent = Math.round(litersNum);
+  bigLiters.textContent = (Math.round(litersNum * 10) / 10) + ' л';
+  bigSum.textContent = Math.round(sumNum).toLocaleString('ru-RU') + ' ₽';
+  fuelState.liters = litersNum;
+  fuelState.sum = Math.round(sumNum);
 }
 
-function setFillFromLiters(liters){
-  liters = Math.max(1, Math.min(60, liters));
-  fuelState.liters = liters;
-  fuelState.sum = Math.round(liters * fuelState.price);
-  litersInput.value = liters;
-  sumInput.value = fuelState.sum;
-  fillRange.value = liters;
-  bigLiters.textContent = liters + ' л';
-  bigSum.textContent = fuelState.sum.toLocaleString('ru-RU') + ' ₽';
-  paintFillTrack();
+function recalc(source){
+  const price = fuelState.price || 56;
+  if (source === 'liters'){
+    const liters = parseFloat((buf.liters || '0').replace(',', '.')) || 0;
+    buf.sum = (liters * price).toFixed(2);
+  } else {
+    const sum = parseFloat((buf.sum || '0').replace(',', '.')) || 0;
+    buf.liters = (Math.round((sum / price) * 10) / 10).toString();
+  }
+  renderFill();
 }
 
-function setFillFromSum(sum){
-  sum = Math.max(fuelState.price, Math.min(60 * fuelState.price, sum));
-  const liters = Math.round((sum / fuelState.price) * 10) / 10;
-  fuelState.liters = liters;
-  fuelState.sum = Math.round(sum);
-  sumInput.value = fuelState.sum;
-  litersInput.value = liters;
-  fillRange.value = Math.round(liters);
-  bigLiters.textContent = liters + ' л';
-  bigSum.textContent = fuelState.sum.toLocaleString('ru-RU') + ' ₽';
-  paintFillTrack();
+function setActiveField(f){
+  activeField = f;
+  document.getElementById('litersField').classList.toggle('active', f === 'liters');
+  document.getElementById('sumField').classList.toggle('active', f === 'sum');
+  document.getElementById('litersCursor').style.display = f === 'liters' ? 'inline-block' : 'none';
+  document.getElementById('sumCursor').style.display = f === 'sum' ? 'inline-block' : 'none';
 }
+
+function keypadPress(k){
+  const cur = buf[activeField] || '';
+  if (k === 'back'){
+    buf[activeField] = cur.slice(0, -1);
+  } else if (k === ','){
+    if (!cur.includes(',') && !cur.includes('.')) buf[activeField] = cur + ',';
+  } else {
+    buf[activeField] = (cur === '0' ? '' : cur) + k;
+  }
+  recalc(activeField);
+}
+
+function setFillFromBar(liters){
+  liters = Math.max(0, Math.min(MAX_LITERS, Math.round(liters)));
+  buf.liters = String(liters);
+  setActiveField('liters');
+  recalc('liters');
+}
+
+const fillBarWrap = document.getElementById('fillBarWrap');
+function barPointerToLiters(e){
+  const track = fillBarWrap.querySelector('.fill-bar-track');
+  const rect = track.getBoundingClientRect();
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  const ratio = 1 - Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+  setFillFromBar(ratio * MAX_LITERS);
+}
+let barDragging = false;
+fillBarWrap.addEventListener('pointerdown', (e) => {
+  barDragging = true;
+  fillBarWrap.setPointerCapture(e.pointerId);
+  barPointerToLiters(e);
+});
+fillBarWrap.addEventListener('pointermove', (e) => { if (barDragging) barPointerToLiters(e); });
+fillBarWrap.addEventListener('pointerup', () => { barDragging = false; });
+fillBarWrap.addEventListener('pointercancel', () => { barDragging = false; });
 
 function initFillControl(){
-  fillRange.max = 60;
-  setFillFromLiters(22);
+  buf = { liters: '22', sum: (22 * fuelState.price).toFixed(2) };
+  setActiveField('liters');
+  renderFill();
 }
-
-fillRange.addEventListener('input', () => setFillFromLiters(parseFloat(fillRange.value)));
-litersInput.addEventListener('input', () => { if (litersInput.value) setFillFromLiters(parseFloat(litersInput.value)); });
-sumInput.addEventListener('input', () => { if (sumInput.value) setFillFromSum(parseFloat(sumInput.value)); });
 
 function confirmFuelAmount(){
   goTo('fuel-insert', true);
